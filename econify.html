@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Econify - Iqtisodiyotni O'rganish Platformasi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .logo h1 {
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .user-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px 20px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* Main Menu */
+        .main-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .menu-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .menu-card h2 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .menu-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Game Screen */
+        .game-screen {
+            display: none;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .game-screen.active {
+            display: block;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .back-btn {
+            background: var(--light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .game-progress {
+            flex: 1;
+            margin: 0 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            margin: 30px 0;
+        }
+
+        .question {
+            font-size: 24px;
+            color: var(--dark);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background: #e5e7eb;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--secondary);
+            background: #d1fae5;
+        }
+
+        .option.wrong {
+            border-color: var(--danger);
+            background: #fee2e2;
+        }
+
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Trading Game */
+        .trading-game {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .chart-area {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            min-height: 400px;
+        }
+
+        .price-display {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .price-change {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .price-change.positive {
+            color: var(--secondary);
+        }
+
+        .price-change.negative {
+            color: var(--danger);
+        }
+
+        .trading-panel {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .portfolio {
+            margin-bottom: 20px;
+        }
+
+        .portfolio-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .trade-buttons {
+            display: grid;
+            gap: 10px;
+        }
+
+        .trade-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .buy-btn {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .sell-btn {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .trade-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Results Screen */
+        .results {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .results h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .score-display {
+            font-size: 72px;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+
+        .achievements {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .achievement {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 150px;
+        }
+
+        .achievement-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        /* Economics Simulator */
+        .simulator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .control-panel {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .slider-control {
+            margin-bottom: 20px;
+        }
+
+        .slider-control label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #d1d5db;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+
+        .economy-stats {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .trading-game,
+            .simulator {
+                grid-template-columns: 1fr;
+            }
+
+            .game-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .game-progress {
+                margin: 0;
+                width: 100%;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .rank {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .rank.gold { background: #f59e0b; }
+        .rank.silver { background: #9ca3af; }
+        .rank.bronze { background: #92400e; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">💰</div>
+                <h1>Econify</h1>
+            </div>
+            <div class="user-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalPoints">0</div>
+                    <div class="stat-label">Ballar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="level">1</div>
+                    <div class="stat-label">Daraja</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="streak">0</div>
+                    <div class="stat-label">Ketma-ketlik</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="main-menu">
+            <div class="menu-card" onclick="startQuiz()">
+                <div class="menu-icon">📚</div>
+                <h2>Bilim Testi</h2>
+                <p>Iqtisodiyot bo'yicha bilimingizni sinab ko'ring. Har bir to'g'ri javob uchun ballar oling!</p>
+            </div>
+
+            <div class="menu-card" onclick="startTrading()">
+                <div class="menu-icon">📈</div>
+                <h2>Savdo Simulyatori</h2>
+                <p>Real bozor sharoitida savdo qiling va o'z strategiyangizni ishlab chiqing!</p>
+            </div>
+
+            <div class="menu-card" onclick="startSimulator()">
+                <div class="menu-icon">🏛️</div>
+                <h2>Iqtisodiyot Simulyatori</h2>
+                <p>Davlat iqtisodiyotini boshqaring va oqibatlarni kuzating!</p>
+            </div>
+
+            <div class="menu-card" onclick="startChallenge()">
+                <div class="menu-icon">🎯</div>
+                <h2>Kunlik Muammo</h2>
+                <p>Har kuni yangi iqtisodiy muammolarni yeching va mukofotlar yutib oling!</p>
+            </div>
+        </div>
+
+        <!-- Quiz Game -->
+        <div id="quizGame" class="game-screen">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Orqaga</button>
+                <div class="game-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgress"></div>
+                    </div>
+                    <p style="margin-top: 10px; text-align: center;">Savol <span id="currentQ">1</span> / <span id="totalQ">10</span></p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="quizScore">0</div>
+                    <div class="stat-label">Ball</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h3 class="question" id="question"></h3>
+                <div class="options" id="options"></div>
+                <button class="submit-btn" id="submitAnswer" onclick="checkAnswer()">Javobni Tekshirish</button>
+            </div>
+        </div>
+
+        <!-- Trading Game -->
+        <div id="tradingGame" class="game-screen">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Orqaga</button>
+                <h2>Savdo Simulyatori</h2>
+            </div>
+
+            <div class="trading-game">
+                <div class="chart-area">
+                    <div class="price-display" id="stockPrice">$100.00</div>
+                    <div class="price-change" id="priceChange">0.00%</div>
+                    <canvas id="priceChart" width="600" height="300"></canvas>
+                    <div style="margin-top: 20px;">
+                        <h4>Bozor Yangiliklari:</h4>
+                        <p id="marketNews" style="padding: 15px; background: white; border-radius: 10px; margin-top: 10px;"></p>
+                    </div>
+                </div>
+
+                <div class="trading-panel">
+                    <div class="portfolio">
+                        <h3>Portfelingiz</h3>
+                        <div class="portfolio-item">
+                            <span>Pul:</span>
+                            <strong id="cash">$10,000</strong>
+                        </div>
+                        <div class="portfolio-item">
+                            <span>Aksiyalar:</span>
+                            <strong id="stocks">0</strong>
+                        </div>
+                        <div class="portfolio-item">
+                            <span>Jami qiymat:</span>
+                            <strong id="totalValue">$10,000</strong>
+                        </div>
+                    </div>
+
+                    <div class="trade-buttons">
+                        <button class="trade-btn buy-btn" onclick="buyStock()">📈 Sotib Olish (10 ta)</button>
+                        <button class="trade-btn sell-btn" onclick="sellStock()">📉 Sotish (10 ta)</button>
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 10px;">
+                        <h4>Maslahat:</h4>
+                        <p id="tradingTip" style="font-size: 14px; color: #6b7280;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Economy Simulator -->
+        <div id="simulatorGame" class="game-screen">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Orqaga</button>
+                <h2>Iqtisodiyot Simulyatori</h2>
+            </div>
+
+            <div class="simulator">
+                <div class="control-panel">
+                    <h3>Boshqaruv Paneli</h3>
+                    
+                    <div class="slider-control">
+                        <label>Soliq stavkasi: <span id="taxValue">20</span>%</label>
+                        <input type="range" min="0" max="50" value="20" class="slider" id="taxRate" oninput="updateEconomy()">
+                    </div>
+
+                    <div class="slider-control">
+                        <label>Davlat xarajatlari: <span id="spendValue">50</span>%</label>
+                        <input type="range" min="0" max="100" value="50" class="slider" id="govSpending" oninput="updateEconomy()">
+                    </div>
+
+                    <div class="slider-control">
+                        <label>Foiz stavkasi: <span id="interestValue">5</span>%</label>
+                        <input type="range" min="0" max="15" value="5" class="slider" id="interestRate" oninput="updateEconomy()">
+                    </div>
+
+                    <div class="slider-control">
+                        <label>Minimal ish haqi: <span id="wageValue">$15</span></label>
+                        <input type="range" min="7" max="25" value="15" class="slider" id="minWage" oninput="updateEconomy()">
+                    </div>
+                </div>
+
+                <div class="economy-stats">
+                    <h3>Iqtisodiy Ko'rsatkichlar</h3>
+                    
+                    <div class="stat-row">
+                        <span>YaIM o'sishi:</span>
+                        <strong id="gdpGrowth">3.0%</strong>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>Ishsizlik:</span>
+                        <strong id="unemployment">5.0%</strong>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>Inflyatsiya:</span>
+                        <strong id="inflation">2.0%</strong>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>Aholi baxtliligi:</span>
+                        <strong id="happiness">70%</strong>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>Byudjet balansi:</span>
+                        <strong id="budget">$0B</strong>
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 10px;">
+                        <h4>Tavsiya:</h4>
+                        <p id="economyAdvice" style="font-size: 14px; color: #6b7280;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="game-screen">
+            <div class="results">
+                <h2>Natijalar</h2>
+                <div class="score-display" id="finalScore">0</div>
+                <p id="resultMessage" style="font-size: 20px; color: #6b7280; margin-bottom: 30px;"></p>
+
+                <div class="achievements">
+                    <div class="achievement">
+                        <div class="achievement-icon">🏆</div>
+                        <p>To'g'ri javoblar</p>
+                        <strong id="correctAnswers">0/10</strong>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">⚡</div>
+                        <p>O'rtacha vaqt</p>
+                        <strong id="avgTime">0s</strong>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">🎯</div>
+                        <p>Aniqlik</p>
+                        <strong id="accuracy">0%</strong>
+                    </div>
+                </div>
+
+                <button class="submit-btn" onclick="backToMenu()">Bosh Menyuga Qaytish</button>
+                <button class="submit-btn" onclick="startQuiz()" style="margin-left: 10px; background: var(--secondary);">Qayta Urinish</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let totalPoints = 0;
+        let level = 1;
+        let streak = 0;
+        let currentQuestion = 0;
+        let quizScore = 0;
+        let selectedAnswer = null;
+        let quizStartTime = 0;
+        let answerTimes = [];
+
+        // Quiz questions
+        const questions = [
+            {
+                question: "Talab va taklif qonuniga ko'ra, narx oshsa nima bo'ladi?",
+                options: ["Talab ortadi", "Talab kamayadi", "Talab o'zgarmaydi", "Taklif kamayadi"],
+                correct: 1,
+                explanation: "Narx oshganda, odamlar kamroq sotib olishga moyil bo'ladi, shuning uchun talab kamayadi."
+            },
+            {
+                question: "Inflyatsiya nima?",
+                options: ["Pulning qadrsizlanishi", "Ishsizlik darajasi", "YaIM o'sishi", "Eksport hajmi"],
+                correct: 0,
+                explanation: "Inflyatsiya - bu narxlarning umumiy darajasining o'sishi va pulning xarid qobiliyatining pasayishi."
+            },
+            {
+                question: "Yalpi Ichki Mahsulot (YaIM) nimani o'lchaydi?",
+                options: ["Eksport hajmini", "Davlat budjetini", "Mamlakat iqtisodiy faoliyatini", "Ishsizlik darajasini"],
+                correct: 2,
+                explanation: "YaIM mamlakat hududida ma'lum davr mobaynida ishlab chiqarilgan barcha tovarlar va xizmatlar qiymatini o'lchaydi."
+            },
+            {
+                question: "Monopoliya nima?",
+                options: ["Ko'p sotuvchilar", "Bitta sotuvchi", "Davlat nazorati", "Erkin bozor"],
+                correct: 1,
+                explanation: "Monopoliya - bu bozorda bitta sotuvchi bo'lgan holat, u narxlarni belgilashda katta kuchga ega."
+            },
+            {
+                question: "Markaziy bank asosiy vazifasi nima?",
+                options: ["Soliq yig'ish", "Pul siyosatini yuritish", "Eksport qilish", "Import qilish"],
+                correct: 1,
+                explanation: "Markaziy bank pul siyosatini yuritish, valyuta barqarorligini ta'minlash va iqtisodiyotni tartibga solishda muhim rol o'ynaydi."
+            },
+            {
+                question: "Qaysi omil iqtisodiy o'sishga eng ko'p ta'sir qiladi?",
+                options: ["Aholi soni", "Texnologik taraqqiyot", "Geografik joylashuv", "Tabiiy resurslar"],
+                correct: 1,
+                explanation: "Texnologik taraqqiyot samaradorlikni oshiradi va innovatsiyalarni rag'batlantiradi, bu uzoq muddatli o'sishning asosiy omilidir."
+            },
+            {
+                question: "Davlat byudjeti taqchilligi nima?",
+                options: ["Daromad > Xarajat", "Daromad < Xarajat", "Daromad = Xarajat", "Daromad yo'q"],
+                correct: 1,
+                explanation: "Byudjet taqchilligi davlat daromadlari xarajatlardan kam bo'lganda yuzaga keladi."
+            },
+            {
+                question: "Ishsizlik darajasi qanday hisoblanadi?",
+                options: ["Ishsizlar / Aholi", "Ishsizlar / Ishchi kuchi", "Ishsizlar / Bandlar", "Ishsizlar / YaIM"],
+                correct: 1,
+                explanation: "Ishsizlik darajasi ishsizlar sonining mehnat bozoridagi umumiy ishchi kuchiga nisbati orqali hisoblanadi."
+            },
+            {
+                question: "Devalvatsiya deganda nimani tushunasiz?",
+                options: ["Valyuta kursining oshishi", "Valyuta kursining pasayishi", "Narxlarning o'sishi", "Soliqlarning kamayishi"],
+                correct: 1,
+                explanation: "Devalvatsiya - bu milliy valyutaning boshqa valyutalarga nisbatan rasmiy ravishda qadrsizlanishi."
+            },
+            {
+                question: "Taklif egiluvchanligi nimani bildiradi?",
+                options: ["Narx o'zgarganda taklif qanday o'zgaradi", "Talabning o'zgarishi", "Daromadning o'zgarishi", "Soliqning ta'siri"],
+                correct: 0,
+                explanation: "Taklif egiluvchanligi narx o'zgarganda ishlab chiqaruvchilar taklif hajmini qanchalik tez o'zgartira olishini ko'rsatadi."
+            }
+        ];
+
+        // Trading game variables
+        let cash = 10000;
+        let stocks = 0;
+        let stockPrice = 100;
+        let priceHistory = [100];
+        let tradingInterval;
+
+        // Initialize
+        updateStats();
+
+        function updateStats() {
+            document.getElementById('totalPoints').textContent = totalPoints;
+            document.getElementById('level').textContent = level;
+            document.getElementById('streak').textContent = streak;
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.game-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('mainMenu').style.display = 'none';
+            
+            if (screenId === 'mainMenu') {
+                document.getElementById('mainMenu').style.display = 'grid';
+            } else {
+                document.getElementById(screenId).classList.add('active');
+            }
+        }
+
+        function backToMenu() {
+            if (tradingInterval) clearInterval(tradingInterval);
+            showScreen('mainMenu');
+        }
+
+        // Quiz functions
+        function startQuiz() {
+            currentQuestion = 0;
+            quizScore = 0;
+            answerTimes = [];
+            quizStartTime = Date.now();
+            showScreen('quizGame');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestion >= questions.length) {
+                showResults();
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            document.getElementById('question').textContent = q.question;
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            document.getElementById('totalQ').textContent = questions.length;
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('quizProgress').style.width = progress + '%';
+
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option fade-in';
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <span>${option}</span>
+                `;
+                optionDiv.onclick = () => selectOption(index, optionDiv);
+                optionsDiv.appendChild(optionDiv);
+            });
+
+            selectedAnswer = null;
+            document.getElementById('submitAnswer').disabled = true;
+        }
+
+        function selectOption(index, element) {
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedAnswer = index;
+            document.getElementById('submitAnswer').disabled = false;
+        }
+
+        function checkAnswer() {
+            if (selectedAnswer === null) return;
+
+            const q = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            answerTimes.push(Date.now() - quizStartTime);
+            quizStartTime = Date.now();
+
+            if (selectedAnswer === q.correct) {
+                options[selectedAnswer].classList.add('correct');
+                quizScore += 10;
+                streak++;
+                totalPoints += 10 + streak;
+                document.getElementById('quizScore').textContent = quizScore;
+                updateStats();
+            } else {
+                options[selectedAnswer].classList.add('wrong');
+                options[q.correct].classList.add('correct');
+                streak = 0;
+                updateStats();
+            }
+
+            document.getElementById('submitAnswer').disabled = true;
+            
+            setTimeout(() => {
+                currentQuestion++;
+                loadQuestion();
+            }, 2000);
+        }
+
+        function showResults() {
+            const correctCount = quizScore / 10;
+            const accuracy = (correctCount / questions.length) * 100;
+            const avgTime = answerTimes.reduce((a, b) => a + b, 0) / answerTimes.length / 1000;
+
+            document.getElementById('finalScore').textContent = quizScore;
+            document.getElementById('correctAnswers').textContent = `${correctCount}/${questions.length}`;
+            document.getElementById('avgTime').textContent = avgTime.toFixed(1) + 's';
+            document.getElementById('accuracy').textContent = accuracy.toFixed(0) + '%';
+
+            let message = '';
+            if (accuracy >= 90) {
+                message = '🎉 Ajoyib! Siz iqtisodiyot ustasiz!';
+                level++;
+            } else if (accuracy >= 70) {
+                message = '👏 Yaxshi natija! Davom eting!';
+            } else if (accuracy >= 50) {
+                message = '💪 Yomon emas! Ko\'proq mashq qiling!';
+            } else {
+                message = '📚 Ko\'proq o\'rganing va qayta urinib ko\'ring!';
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+            updateStats();
+            showScreen('resultsScreen');
+        }
+
+        // Trading game functions
+        function startTrading() {
+            cash = 10000;
+            stocks = 0;
+            stockPrice = 100;
+            priceHistory = [100];
+            showScreen('tradingGame');
+            updateTradingUI();
+            startPriceSimulation();
+            updateMarketNews();
+        }
+
+        function startPriceSimulation() {
+            tradingInterval = setInterval(() => {
+                // Simulate price changes
+                const change = (Math.random() - 0.48) * 5;
+                stockPrice = Math.max(50, Math.min(200, stockPrice + change));
+                priceHistory.push(stockPrice);
+                
+                if (priceHistory.length > 50) {
+                    priceHistory.shift();
+                }
+                
+                updateTradingUI();
+                drawChart();
+                
+                // Random news updates
+                if (Math.random() > 0.95) {
+                    updateMarketNews();
+                }
+            }, 1000);
+        }
+
+        function updateTradingUI() {
+            document.getElementById('stockPrice').textContent = '$' + stockPrice.toFixed(2);
+            document.getElementById('cash').textContent = '$' + cash.toFixed(2);
+            document.getElementById('stocks').textContent = stocks;
+            
+            const totalValue = cash + (stocks * stockPrice);
+            document.getElementById('totalValue').textContent = '$' + totalValue.toFixed(2);
+            
+            const change = priceHistory.length > 1 ? 
+                ((stockPrice - priceHistory[priceHistory.length - 2]) / priceHistory[priceHistory.length - 2] * 100) : 0;
+            
+            const priceChangeEl = document.getElementById('priceChange');
+            priceChangeEl.textContent = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
+            priceChangeEl.className = 'price-change ' + (change >= 0 ? 'positive' : 'negative');
+            
+            updateTradingTip();
+        }
+
+        function drawChart() {
+            const canvas = document.getElementById('priceChart');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            const maxPrice = Math.max(...priceHistory);
+            const minPrice = Math.min(...priceHistory);
+            const priceRange = maxPrice - minPrice || 1;
+            
+            priceHistory.forEach((price, index) => {
+                const x = (index / (priceHistory.length - 1)) * canvas.width;
+                const y = canvas.height - ((price - minPrice) / priceRange) * canvas.height;
+                
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+            
+            ctx.stroke();
+        }
+
+        function buyStock() {
+            const quantity = 10;
+            const cost = quantity * stockPrice;
+            
+            if (cash >= cost) {
+                cash -= cost;
+                stocks += quantity;
+                updateTradingUI();
+            } else {
+                alert('Yetarli pul yo\'q!');
+            }
+        }
+
+        function sellStock() {
+            const quantity = 10;
+            
+            if (stocks >= quantity) {
+                cash += quantity * stockPrice;
+                stocks -= quantity;
+                updateTradingUI();
+            } else {
+                alert('Yetarli aksiyangiz yo\'q!');
+            }
+        }
+
+        function updateMarketNews() {
+            const news = [
+                "Yangi texnologiya kompaniyasi bozorga chiqdi!",
+                "Markaziy bank foiz stavkasini o'zgartirdi.",
+                "Katta korporatsiya o'z daromadlarini e'lon qildi.",
+                "Jahon iqtisodiyoti barqaror o'sishda davom etmoqda.",
+                "Yangi savdo shartnomasi imzolandi.",
+                "Bozorda yirik investorlar faol harakat qilmoqda."
+            ];
+            document.getElementById('marketNews').textContent = news[Math.floor(Math.random() * news.length)];
+        }
+
+        function updateTradingTip() {
+            const tips = [
+                "Narx past bo'lganda sotib oling, yuqori bo'lganda soting!",
+                "Barcha pulingizni bir joyga qo'ymang - diversifikatsiya qiling!",
+                "Bozor tendentsiyalarini kuzatib boring.",
+                "Uzoq muddatli strategiya qisqa muddatli spekulyatsiyadan yaxshiroq.",
+                "O'z riskingizni boshqaring va chegaralar qo'ying."
+            ];
+            document.getElementById('tradingTip').textContent = tips[Math.floor(Math.random() * tips.length)];
+        }
+
+        // Economy Simulator
+        function startSimulator() {
+            showScreen('simulatorGame');
+            updateEconomy();
+        }
+
+        function updateEconomy() {
+            const taxRate = document.getElementById('taxRate').value;
+            const govSpending = document.getElementById('govSpending').value;
+            const interestRate = document.getElementById('interestRate').value;
+            const minWage = document.getElementById('minWage').value;
+
+            document.getElementById('taxValue').textContent = taxRate;
+            document.getElementById('spendValue').textContent = govSpending;
+            document.getElementById('interestValue').textContent = interestRate;
+            document.getElementById('wageValue').textContent = '$' + minWage;
+
+            // Calculate economic indicators
+            const gdpGrowth = (3 - (taxRate / 20) + (govSpending / 50) - (interestRate / 5)).toFixed(1);
+            const unemployment = (5 + (taxRate / 10) + (minWage / 5) - (govSpending / 25)).toFixed(1);
+            const inflation = (2 + (govSpending / 25) - (interestRate / 2)).toFixed(1);
+            const happiness = (70 - (taxRate / 2) + (govSpending / 2) - (unemployment * 2)).toFixed(0);
+            const budget = ((taxRate * 10) - (govSpending * 5)).toFixed(1);
+
+            document.getElementById('gdpGrowth').textContent = gdpGrowth + '%';
+            document.getElementById('unemployment').textContent = unemployment + '%';
+            document.getElementById('inflation').textContent = inflation + '%';
+            document.getElementById('happiness').textContent = happiness + '%';
+            document.getElementById('budget').textContent = (budget >= 0 ? '+' : '') + budget + 'B';
+
+            // Provide advice
+            let advice = '';
+            if (parseFloat(unemployment) > 7) {
+                advice = 'Ishsizlik yuqori! Davlat xarajatlarini oshiring yoki soliqlarni kamaytiring.';
+            } else if (parseFloat(inflation) > 4) {
+                advice = 'Inflyatsiya xavfli darajada! Foiz stavkasini oshiring.';
+            } else if (parseFloat(gdpGrowth) < 1) {
+                advice = 'Iqtisodiy o\'sish sustlashmoqda. Rag\'batlantiruvchi siyosat kerak.';
+            } else if (parseFloat(happiness) < 60) {
+                advice = 'Aholi norozi. Ijtimoiy dasturlarni kuchaytiring.';
+            } else {
+                advice = 'Iqtisodiyot muvozanatli! Ammo doimo ehtiyot bo\'ling.';
+            }
+            
+            document.getElementById('economyAdvice').textContent = advice;
+        }
+
+        // Daily Challenge
+        function startChallenge() {
+            alert('Kunlik muammo tez orada qo\'shiladi! 🎯');
+        }
+    </script>
+</body>
+</html>
